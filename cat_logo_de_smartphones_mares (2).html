@@ -1,0 +1,1647 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grupo Mares | Catálogo Oficial de Smartphones</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            mares: {
+              red: '#E11D2E',
+              redDark: '#BE1221',
+              redLight: '#FFF1F2',
+              dark: '#18181B',
+              surface: '#FAFAFA',
+              wa: '#25D366',
+              waDark: '#1EBE5D',
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-mares-surface text-mares-dark font-sans antialiased selection:bg-mares-red selection:text-white">
+
+  <!-- Barra Superior Informativa -->
+  <div class="bg-mares-dark text-white text-xs py-2 px-4 border-b border-zinc-800">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-4 sm:gap-6 mx-auto sm:mx-0">
+        <span class="flex items-center gap-1.5 font-medium">
+          <i class="fa-solid fa-truck-fast text-mares-red"></i>
+          Envíos asegurados a toda la República Mexicana
+        </span>
+        <span class="hidden md:flex items-center gap-1.5 font-medium text-zinc-300">
+          <i class="fa-solid fa-circle-check text-mares-red"></i>
+          Equipos 100% Libres de Fábrica
+        </span>
+      </div>
+      <div class="hidden sm:flex items-center gap-4 text-zinc-300">
+        <span>Asesor: <strong class="text-white">Marco Miranda</strong></span>
+        <span>•</span>
+        <a href="https://wa.me/525523238123" target="_blank" rel="noopener noreferrer" class="hover:text-mares-wa transition-colors font-semibold">
+          <i class="fa-brands fa-whatsapp text-mares-wa mr-1"></i>55 2323 8123
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Encabezado Principal -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-zinc-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-18 sm:h-20 py-2">
+        <!-- Logotipo Grupo Mares (con fallback inteligente a logo.jpg y monograma GM) -->
+        <a href="#inicio" class="flex items-center gap-3 group">
+          <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-white border-2 border-mares-red shadow-md flex items-center justify-center overflow-hidden p-0.5 group-hover:scale-105 transition-transform">
+            <img src="./logo.png"
+                 alt="Logotipo Grupo Mares"
+                 class="w-full h-full object-contain rounded-full"
+                 onerror="if(!this.dataset.triedJpg){this.dataset.triedJpg='1';this.src='./logo.jpg';}else{this.style.display='none';this.nextElementSibling.classList.remove('hidden');}" />
+            <div class="hidden w-full h-full rounded-full bg-gradient-to-br from-mares-red to-mares-redDark text-white font-black text-base sm:text-lg flex items-center justify-center tracking-tighter">
+              GM
+            </div>
+          </div>
+          <div class="leading-none">
+            <span class="text-[11px] sm:text-xs font-extrabold tracking-[0.22em] text-mares-dark uppercase block">GRUPO</span>
+            <span class="text-xl sm:text-2xl font-black tracking-tight text-mares-red block mt-0.5">MARES</span>
+          </div>
+        </a>
+
+        <!-- Navegación Desktop -->
+        <nav class="hidden lg:flex items-center gap-8 text-sm font-semibold text-zinc-700">
+          <a href="#inicio" class="hover:text-mares-red transition-colors">Inicio</a>
+          <a href="#catalogo" class="hover:text-mares-red transition-colors">Catálogo</a>
+          <a href="#vendedor" class="hover:text-mares-red transition-colors">Marco Miranda y Envíos</a>
+        </nav>
+
+        <!-- Botones de Acción -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <button id="admin-nav-btn" onclick="handleAdminNavClick()"
+                  class="px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-xl bg-zinc-100 hover:bg-zinc-200 border border-zinc-300 text-zinc-800 font-semibold text-xs flex items-center gap-1.5 transition-all">
+            <i id="admin-nav-icon" class="fa-solid fa-lock text-mares-red"></i>
+            <span id="admin-nav-label">Acceso Admin</span>
+          </button>
+          <a href="https://wa.me/525523238123?text=Hola%20Marco%20Miranda%20(Grupo%20Mares),%20vi%20su%20cat%C3%A1logo%20web%20y%20me%20gustar%C3%ADa%20informaci%C3%B3n%20sobre%20los%20equipos%20disponibles."
+             target="_blank" rel="noopener noreferrer"
+             class="px-4 py-2 sm:px-5 sm:py-2.5 rounded-xl bg-mares-wa hover:bg-mares-waDark text-white font-bold text-xs sm:text-sm flex items-center gap-2 shadow-md shadow-emerald-500/20 transition-all">
+            <i class="fa-brands fa-whatsapp text-base sm:text-lg"></i>
+            <span class="hidden sm:inline">WhatsApp</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- PANEL DE ADMINISTRACIÓN AUTOADMINISTRABLE (Visible solo al iniciar sesión) -->
+  <section id="admin-dashboard" class="hidden bg-zinc-900 text-white border-b-4 border-mares-red py-8 sm:py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Encabezado Admin -->
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-zinc-800">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-xl bg-mares-red flex items-center justify-center text-white text-lg shadow-lg">
+            <i class="fa-solid fa-gauge-high"></i>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h2 class="text-xl sm:text-2xl font-extrabold">Panel de Control · Grupo Mares</h2>
+              <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 text-[11px] font-bold border border-emerald-500/30">Sesión Activa</span>
+            </div>
+            <p class="text-xs text-zinc-400">Administrador: <strong class="text-white">Marco Miranda</strong> · Los cambios se reflejan al instante en el catálogo.</p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button onclick="openSecurityGuideModal()" class="px-3.5 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-xs font-semibold text-amber-300 flex items-center gap-1.5 transition-colors">
+            <i class="fa-solid fa-shield-halved"></i>
+            <span>Guía de Seguridad y Firebase</span>
+          </button>
+          <button onclick="exportCatalogJSON()" class="px-3.5 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-xs font-semibold text-zinc-200 flex items-center gap-1.5 transition-colors">
+            <i class="fa-solid fa-download"></i>
+            <span>Exportar JSON</span>
+          </button>
+          <label class="px-3.5 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-xs font-semibold text-zinc-200 flex items-center gap-1.5 cursor-pointer transition-colors">
+            <i class="fa-solid fa-upload"></i>
+            <span>Importar JSON</span>
+            <input type="file" id="import-json-input" accept=".json" class="hidden" onchange="importCatalogJSON(event)" />
+          </label>
+          <button onclick="logoutAdmin()" class="px-3.5 py-2 rounded-xl bg-mares-red hover:bg-mares-redDark text-white text-xs font-bold flex items-center gap-1.5 transition-colors">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            <span>Cerrar Sesión</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Aviso discreto sobre cómo cambiar el archivo del logotipo -->
+      <div class="mt-4 px-4 py-2.5 rounded-xl bg-zinc-950/90 border border-zinc-800 flex items-center justify-between gap-3 text-xs text-zinc-400">
+        <div class="flex items-center gap-2">
+          <i class="fa-solid fa-image text-mares-red"></i>
+          <span>Para actualizar el logotipo de la tienda, guarda o reemplaza el archivo <code class="text-zinc-200 font-semibold bg-zinc-900 px-1.5 py-0.5 rounded border border-zinc-700">logo.png</code> (o <code class="text-zinc-200 font-semibold bg-zinc-900 px-1.5 py-0.5 rounded border border-zinc-700">logo.jpg</code>) dentro de la carpeta raíz del proyecto.</span>
+        </div>
+      </div>
+
+      <!-- Formulario Agregar / Editar Smartphone -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mt-6">
+        <div class="lg:col-span-5 bg-zinc-950 border border-zinc-800 rounded-2xl p-5 sm:p-6">
+          <div class="flex items-center justify-between mb-4">
+            <h3 id="form-admin-title" class="text-base font-bold text-white flex items-center gap-2">
+              <i class="fa-solid fa-plus-circle text-mares-red"></i>
+              <span>Agregar Nuevo Equipo</span>
+            </h3>
+            <button id="cancel-edit-btn" onclick="resetAdminForm()" class="hidden text-xs text-zinc-400 hover:text-white underline">
+              Cancelar edición
+            </button>
+          </div>
+
+          <form id="phone-admin-form" class="space-y-3.5 text-xs sm:text-sm">
+            <input type="hidden" id="edit-phone-id" value="" />
+
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-zinc-400 mb-1">Marca *</label>
+                <select id="admin-brand" required class="w-full px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-700 text-white focus:outline-none focus:border-mares-red">
+                  <option value="Apple">Apple</option>
+                  <option value="Samsung">Samsung</option>
+                  <option value="Xiaomi">Xiaomi</option>
+                  <option value="Motorola">Motorola</option>
+                  <option value="Google">Google</option>
+                  <option value="Otra">Otra</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-zinc-400 mb-1">Modelo *</label>
+                <input id="admin-model" type="text" required placeholder="Ej. iPhone 15 Pro Max"
+                       class="w-full px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-700 text-white focus:outline-none focus:border-mares-red" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-zinc-400 mb-1">Capacidad *</label>
+                <input id="admin-capacity" type="text" required placeholder="Ej. 256 GB"
+                       class="w-full px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-700 text-white focus:outline-none focus:border-mares-red" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-zinc-400 mb-1">Color *</label>
+                <input id="admin-color" type="text" required placeholder="Ej. Titanio Natural"
+                       class="w-full px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-700 text-white focus:outline-none focus:border-mares-red" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-zinc-400 mb-1">Estado *</label>
+                <select id="admin-condition" onchange="toggleBatteryField()" class="w-full px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-700 text-white focus:outline-none focus:border-mares-red">
+                  <option value="Nuevo">Nuevo</option>
+                  <option value="Seminuevo">Seminuevo</option>
+                </select>
+              </div>
+              <div id="battery-field-wrapper" class="opacity-50">
+                <label class="block text-xs font-semibold text-zinc-400 mb-1">% Batería</label>
+                <input id="admin-battery-health" type="number" min="70" max="100" value="100" disabled
+                       class="w-full px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-700 text-white focus:outline-none focus:border-mares-red" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-zinc-400 mb-1">Precio MXN *</label>
+                <input id="admin-price" type="number" required min="500" step="1" placeholder="18500"
+                       class="w-full px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-700 text-white focus:outline-none focus:border-mares-red" />
+              </div>
+            </div>
+
+            <!-- Imagen desde dispositivo o URL -->
+            <div>
+              <label class="block text-xs font-semibold text-zinc-400 mb-1">Fotografía del Equipo (Subir archivo o pegar URL)</label>
+              <div class="flex flex-col sm:flex-row gap-2">
+                <label class="px-3 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-xs font-semibold text-white flex items-center justify-center gap-1.5 cursor-pointer shrink-0">
+                  <i class="fa-solid fa-camera text-mares-red"></i>
+                  <span>Subir Foto</span>
+                  <input type="file" id="admin-image-file" accept="image/*" class="hidden" onchange="handleImageUpload(event)" />
+                </label>
+                <input id="admin-image-url" type="text" placeholder="O pega enlace https://..."
+                       class="w-full px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-700 text-xs text-white focus:outline-none focus:border-mares-red" />
+              </div>
+              <div id="admin-image-preview-box" class="hidden mt-2 flex items-center gap-3 bg-zinc-900 p-2 rounded-xl border border-zinc-800">
+                <img id="admin-image-preview" src="" alt="Vista previa" class="w-12 h-12 rounded-lg object-cover" />
+                <span class="text-xs text-zinc-400">Imagen lista para publicar</span>
+              </div>
+            </div>
+
+            <!-- Especificaciones Técnicas -->
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-zinc-400 mb-1">Pantalla</label>
+                <input id="admin-screen" type="text" placeholder='6.7" OLED 120Hz'
+                       class="w-full px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-700 text-white focus:outline-none focus:border-mares-red" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-zinc-400 mb-1">Procesador</label>
+                <input id="admin-cpu" type="text" placeholder="Apple A17 Pro / Snapdragon"
+                       class="w-full px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-700 text-white focus:outline-none focus:border-mares-red" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-zinc-400 mb-1">Cámaras</label>
+                <input id="admin-camera" type="text" placeholder="48MP Triple Pro"
+                       class="w-full px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-700 text-white focus:outline-none focus:border-mares-red" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-zinc-400 mb-1">Batería / Carga</label>
+                <input id="admin-battery-spec" type="text" placeholder="4,441 mAh · Carga rápida"
+                       class="w-full px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-700 text-white focus:outline-none focus:border-mares-red" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-zinc-400 mb-1">Descripción / Accesorios incluidos</label>
+              <textarea id="admin-description" rows="2" placeholder="Libre de fábrica para cualquier compañía, incluye caja y cable. Envíos asegurados a todo México."
+                        class="w-full px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-700 text-white focus:outline-none focus:border-mares-red"></textarea>
+            </div>
+
+            <button type="submit" id="admin-submit-btn"
+                    class="w-full py-3 rounded-xl bg-mares-red hover:bg-mares-redDark text-white font-bold text-sm shadow-lg shadow-red-600/25 transition-all flex items-center justify-center gap-2">
+              <i class="fa-solid fa-floppy-disk"></i>
+              <span>Publicar en Catálogo</span>
+            </button>
+          </form>
+        </div>
+
+        <!-- Tabla / Lista de Inventario Activo -->
+        <div class="lg:col-span-7 bg-zinc-950 border border-zinc-800 rounded-2xl p-5 sm:p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="text-base font-bold text-white">Inventario Actual (<span id="admin-total-count">0</span> equipos)</h3>
+              <button onclick="resetDemoInventory()" class="text-xs text-zinc-400 hover:text-amber-400 transition-colors">
+                <i class="fa-solid fa-rotate-left mr-1"></i>Restaurar ejemplos
+              </button>
+            </div>
+
+            <div id="admin-inventory-list" class="space-y-3 max-h-[540px] overflow-y-auto pr-1">
+              <!-- Se renderiza dinámicamente -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HERO BANNER PÚBLICO -->
+  <section id="inicio" class="relative overflow-hidden bg-white border-b border-zinc-200 py-12 sm:py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-7 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-mares-redLight border border-red-200 text-mares-red text-xs font-bold mb-5">
+            <span class="w-2 h-2 rounded-full bg-mares-red animate-ping"></span>
+            Catálogo Oficial · Atención Directa por Marco Miranda
+          </div>
+
+          <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight text-mares-dark leading-[1.1] mb-5">
+            Smartphones seleccionados en <span class="text-mares-red">Grupo Mares</span>
+          </h1>
+
+          <p class="text-zinc-600 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 mb-8 leading-relaxed">
+            Encuentra equipos nuevos y seminuevos revisados y libres de fábrica. Cotiza y resuelve tus dudas al instante por WhatsApp con <strong>atención directa de Marco Miranda</strong> y <strong>envíos asegurados a toda la República Mexicana</strong>.
+          </p>
+
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5">
+            <a href="#catalogo" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-mares-red hover:bg-mares-redDark text-white font-bold text-sm shadow-lg shadow-red-600/20 transition-all flex items-center justify-center gap-2">
+              <span>Ver Equipos Disponibles</span>
+              <i class="fa-solid fa-arrow-down"></i>
+            </a>
+            <a href="https://wa.me/525523238123?text=Hola%20Marco%20Miranda%20(Grupo%20Mares),%20quiero%20cotizar%20un%20smartphone."
+               target="_blank" rel="noopener noreferrer"
+               class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-mares-wa hover:bg-mares-waDark text-white font-bold text-sm shadow-lg shadow-emerald-500/20 transition-all flex items-center justify-center gap-2">
+              <i class="fa-brands fa-whatsapp text-lg"></i>
+              <span>Contactar a Marco Miranda</span>
+            </a>
+          </div>
+
+          <!-- Pilares de Confianza -->
+          <div class="grid grid-cols-3 gap-4 mt-10 pt-8 border-t border-zinc-200 max-w-xl mx-auto lg:mx-0">
+            <div>
+              <p class="text-lg sm:text-xl font-black text-mares-red">Todo México</p>
+              <p class="text-xs text-zinc-500 font-medium">Envíos asegurados</p>
+            </div>
+            <div>
+              <p class="text-lg sm:text-xl font-black text-mares-dark">100% Libres</p>
+              <p class="text-xs text-zinc-500 font-medium">IMEI verificado</p>
+            </div>
+            <div>
+              <p class="text-lg sm:text-xl font-black text-mares-dark">Trato Directo</p>
+              <p class="text-xs text-zinc-500 font-medium">Marco Miranda</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tarjeta de Marca y Logotipo -->
+        <div class="lg:col-span-5">
+          <div class="relative mx-auto max-w-md bg-gradient-to-br from-zinc-50 to-red-50/60 border-2 border-zinc-200 rounded-3xl p-6 sm:p-8 shadow-xl">
+            <div class="flex items-center justify-between mb-5">
+              <span class="px-3 py-1 rounded-full bg-mares-dark text-white text-xs font-bold">Tienda Verificada</span>
+              <span class="text-xs font-bold text-mares-red flex items-center gap-1">
+                <i class="fa-solid fa-circle-check"></i> Stock Real
+              </span>
+            </div>
+
+            <div class="bg-white rounded-2xl p-6 border border-zinc-200/80 shadow-inner flex flex-col items-center text-center">
+              <!-- Contenedor Grande Logotipo Grupo Mares -->
+              <div class="w-36 h-36 sm:w-40 sm:h-40 rounded-full border-4 border-mares-red shadow-lg overflow-hidden mb-4 bg-white flex items-center justify-center p-1">
+                <img src="./logo.png"
+                     alt="Logotipo Grupo Mares"
+                     class="w-full h-full object-contain rounded-full"
+                     onerror="if(!this.dataset.triedJpg){this.dataset.triedJpg='1';this.src='./logo.jpg';}else{this.style.display='none';this.nextElementSibling.classList.remove('hidden');}" />
+                <div class="hidden w-full h-full rounded-full bg-gradient-to-br from-mares-red to-mares-redDark text-white font-black text-4xl flex items-center justify-center tracking-tighter">
+                  GM
+                </div>
+              </div>
+              <h2 class="text-2xl font-black tracking-tight text-mares-red">GRUPO MARES</h2>
+              <p class="text-xs font-semibold text-zinc-500 mt-1">Atendido personalmente por Marco Miranda</p>
+              <div class="mt-4 w-full pt-4 border-t border-zinc-100 flex items-center justify-between text-xs">
+                <span class="text-zinc-500">WhatsApp Directo:</span>
+                <span class="font-extrabold text-mares-dark">+52 55 2323 8123</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN CATÁLOGO DE SMARTPHONES -->
+  <section id="catalogo" class="py-14 sm:py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+        <div>
+          <span class="text-mares-red text-xs font-extrabold uppercase tracking-widest">Inventario Actualizado</span>
+          <h2 class="text-2xl sm:text-4xl font-black text-mares-dark mt-1">Catálogo de Dispositivos</h2>
+        </div>
+        <p class="text-zinc-600 text-sm max-w-md">
+          Revisa las especificaciones de cada equipo o presiona el botón verde para preguntar disponibilidad y envío por WhatsApp.
+        </p>
+      </div>
+
+      <!-- Barra de Búsqueda y Filtros -->
+      <div class="bg-white border border-zinc-200 rounded-2xl p-4 sm:p-5 mb-8 shadow-sm">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3.5">
+          <!-- Buscador -->
+          <div class="lg:col-span-5 relative">
+            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-400 text-sm"></i>
+            <input id="search-input" type="text" placeholder="Buscar modelo, marca o capacidad (ej. iPhone, 256 GB)..."
+                   class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-zinc-50 border border-zinc-200 text-sm text-mares-dark placeholder-zinc-400 focus:outline-none focus:border-mares-red focus:bg-white transition-colors" />
+          </div>
+
+          <!-- Filtro Marca -->
+          <div class="lg:col-span-3">
+            <select id="brand-filter" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-50 border border-zinc-200 text-sm text-zinc-800 font-medium focus:outline-none focus:border-mares-red">
+              <option value="all">Todas las marcas</option>
+              <option value="Apple">Apple</option>
+              <option value="Samsung">Samsung</option>
+              <option value="Xiaomi">Xiaomi</option>
+              <option value="Motorola">Motorola</option>
+            </select>
+          </div>
+
+          <!-- Filtro Estado -->
+          <div class="lg:col-span-2">
+            <select id="condition-filter" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-50 border border-zinc-200 text-sm text-zinc-800 font-medium focus:outline-none focus:border-mares-red">
+              <option value="all">Todos los estados</option>
+              <option value="Nuevo">Nuevo</option>
+              <option value="Seminuevo">Seminuevo</option>
+            </select>
+          </div>
+
+          <!-- Filtro Disponibilidad -->
+          <div class="lg:col-span-2">
+            <select id="availability-filter" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-50 border border-zinc-200 text-sm text-zinc-800 font-medium focus:outline-none focus:border-mares-red">
+              <option value="all">Todos (Incl. Vendidos)</option>
+              <option value="available">Solo Disponibles</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Botones Rápidos de Marca -->
+        <div class="flex flex-wrap items-center justify-between gap-3 mt-4 pt-4 border-t border-zinc-100">
+          <div class="flex flex-wrap gap-2" id="quick-brand-pills">
+            <button data-brand="all" class="brand-pill px-3.5 py-1.5 rounded-lg text-xs font-bold bg-mares-red text-white shadow-sm transition-all">Todos</button>
+            <button data-brand="Apple" class="brand-pill px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-zinc-100 text-zinc-700 hover:bg-zinc-200 transition-all">Apple</button>
+            <button data-brand="Samsung" class="brand-pill px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-zinc-100 text-zinc-700 hover:bg-zinc-200 transition-all">Samsung</button>
+            <button data-brand="Xiaomi" class="brand-pill px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-zinc-100 text-zinc-700 hover:bg-zinc-200 transition-all">Xiaomi</button>
+            <button data-brand="Motorola" class="brand-pill px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-zinc-100 text-zinc-700 hover:bg-zinc-200 transition-all">Motorola</button>
+          </div>
+          <p id="results-count" class="text-xs text-zinc-500 font-semibold">Mostrando 6 equipos</p>
+        </div>
+      </div>
+
+      <!-- Cuadrícula de Dispositivos -->
+      <div id="phones-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Renderizado dinámico -->
+      </div>
+
+      <!-- Mensaje sin resultados -->
+      <div id="empty-state" class="hidden text-center py-16 bg-white rounded-3xl border border-zinc-200">
+        <i class="fa-solid fa-mobile-screen text-4xl text-zinc-300 mb-3"></i>
+        <h3 class="text-lg font-bold text-mares-dark">No hay dispositivos que coincidan con tu búsqueda</h3>
+        <p class="text-sm text-zinc-500 mt-1 mb-5">Prueba con otra marca o escríbele directo a Marco Miranda si buscas un modelo especial.</p>
+        <button onclick="resetPublicFilters()" class="px-5 py-2.5 rounded-xl bg-mares-red hover:bg-mares-redDark text-white text-xs font-bold transition-colors">
+          Mostrar todos los equipos
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN CONFIANZA Y DATOS DEL VENDEDOR -->
+  <section id="vendedor" class="py-16 sm:py-20 bg-white border-t border-zinc-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-mares-red text-xs font-extrabold uppercase tracking-widest">Atención Personalizada</span>
+        <h2 class="text-2xl sm:text-4xl font-black text-mares-dark mt-1">Información del Vendedor</h2>
+        <p class="text-zinc-600 text-sm mt-2">
+          Compra con total tranquilidad. Conoce a tu asesor y los detalles de entrega de Grupo Mares.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+        <!-- Tarjeta Vendedor Marco Miranda -->
+        <div class="lg:col-span-5 bg-zinc-50 border-2 border-zinc-200 rounded-3xl p-6 sm:p-8 flex flex-col justify-between shadow-sm">
+          <div>
+            <div class="flex items-center gap-4 mb-6">
+              <div class="w-20 h-20 rounded-full bg-white border-2 border-mares-red shadow-md flex items-center justify-center overflow-hidden p-1 shrink-0">
+                <img src="./logo.png"
+                     alt="Logotipo Grupo Mares"
+                     class="w-full h-full object-contain rounded-full"
+                     onerror="if(!this.dataset.triedJpg){this.dataset.triedJpg='1';this.src='./logo.jpg';}else{this.style.display='none';this.nextElementSibling.classList.remove('hidden');}" />
+                <div class="hidden w-full h-full rounded-full bg-gradient-to-br from-mares-red to-mares-redDark text-white font-black text-2xl flex items-center justify-center tracking-tighter">
+                  GM
+                </div>
+              </div>
+              <div>
+                <span class="inline-block px-2.5 py-0.5 rounded-md bg-mares-redLight text-mares-red text-xs font-bold mb-1">Asesor Oficial</span>
+                <h3 class="text-xl font-black text-mares-dark">Marco Miranda</h3>
+                <p class="text-xs font-semibold text-zinc-500">Grupo Mares México</p>
+              </div>
+            </div>
+
+            <p class="text-sm text-zinc-600 leading-relaxed mb-6">
+              "En <strong>Grupo Mares</strong> te atendemos de forma directa y transparente. Cada equipo pasa por una revisión estricta de funcionamiento, estética e IMEI antes de enviarse hasta la puerta de tu casa en cualquier estado de México."
+            </p>
+
+            <div class="space-y-3.5 text-sm border-t border-zinc-200 pt-5">
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0">
+                  <i class="fa-brands fa-whatsapp text-lg"></i>
+                </div>
+                <div>
+                  <p class="text-xs text-zinc-500">WhatsApp Directo</p>
+                  <p class="font-bold text-mares-dark">+52 55 2323 8123</p>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-red-100 text-mares-red flex items-center justify-center shrink-0">
+                  <i class="fa-solid fa-truck-fast"></i>
+                </div>
+                <div>
+                  <p class="text-xs text-zinc-500">Cobertura de Entrega</p>
+                  <p class="font-bold text-mares-dark">Envíos asegurados a toda la República Mexicana</p>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-zinc-200 text-mares-dark flex items-center justify-center shrink-0">
+                  <i class="fa-solid fa-mobile-screen-button"></i>
+                </div>
+                <div>
+                  <p class="text-xs text-zinc-500">Estado de los Equipos</p>
+                  <p class="font-bold text-mares-dark">100% Libres de fábrica e IMEI verificado</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-8 pt-5 border-t border-zinc-200">
+            <a href="https://wa.me/525523238123?text=Hola%20Marco%20Miranda,%20vengo%20de%20la%20p%C3%A1gina%20de%20Grupo%20Mares%20y%20quiero%20m%C3%A1s%20informaci%C3%B3n."
+               target="_blank" rel="noopener noreferrer"
+               class="w-full py-3.5 px-5 rounded-xl bg-mares-wa hover:bg-mares-waDark text-white font-bold text-sm flex items-center justify-center gap-2.5 shadow-lg shadow-emerald-500/20 transition-all">
+              <i class="fa-brands fa-whatsapp text-xl"></i>
+              <span>Enviar WhatsApp a Marco Miranda</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Beneficios de Compra en Grupo Mares -->
+        <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <div class="bg-zinc-50 border border-zinc-200 rounded-3xl p-6">
+            <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-xl mb-4">
+              <i class="fa-solid fa-map-location-dot"></i>
+            </div>
+            <h4 class="text-lg font-extrabold text-mares-dark mb-2">Envíos a Todo México</h4>
+            <p class="text-sm text-zinc-600 leading-relaxed">
+              Realizamos envíos asegurados con número de guía rastreable a <strong>toda la República Mexicana</strong>. Empaque protegido de alta seguridad.
+            </p>
+          </div>
+
+          <div class="bg-zinc-50 border border-zinc-200 rounded-3xl p-6">
+            <div class="w-12 h-12 rounded-2xl bg-mares-redLight text-mares-red flex items-center justify-center text-xl mb-4">
+              <i class="fa-solid fa-user-check"></i>
+            </div>
+            <h4 class="text-lg font-extrabold text-mares-dark mb-2">Atención Directa</h4>
+            <p class="text-sm text-zinc-600 leading-relaxed">
+              Sin bots ni respuestas genéricas. Hablas directamente con <strong>Marco Miranda</strong> para recibir fotos reales, video del equipo y cotización de envío.
+            </p>
+          </div>
+
+          <div class="bg-zinc-50 border border-zinc-200 rounded-3xl p-6">
+            <div class="w-12 h-12 rounded-2xl bg-zinc-200 text-mares-dark flex items-center justify-center text-xl mb-4">
+              <i class="fa-solid fa-sim-card"></i>
+            </div>
+            <h4 class="text-lg font-extrabold text-mares-dark mb-2">100% Libres de Fábrica</h4>
+            <p class="text-sm text-zinc-600 leading-relaxed">
+              Equipos originales con IMEI limpio y sin bloqueos. Compatibles con Telcel, AT&T, Movistar, Bait y cualquier operador nacional o extranjero.
+            </p>
+          </div>
+
+          <div class="bg-zinc-50 border border-zinc-200 rounded-3xl p-6">
+            <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-xl mb-4">
+              <i class="fa-solid fa-magnifying-glass-chart"></i>
+            </div>
+            <h4 class="text-lg font-extrabold text-mares-dark mb-2">Equipos Revisados</h4>
+            <p class="text-sm text-zinc-600 leading-relaxed">
+              Cada dispositivo nuevo o seminuevo es verificado en pantalla, cámaras, conectividad y batería antes de ponerse disponible en el catálogo.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-mares-dark text-zinc-400 py-10 border-t border-zinc-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-full bg-white border border-mares-red flex items-center justify-center overflow-hidden p-0.5 shrink-0">
+          <img src="./logo.png"
+               alt="Logotipo Grupo Mares"
+               class="w-full h-full object-contain rounded-full"
+               onerror="if(!this.dataset.triedJpg){this.dataset.triedJpg='1';this.src='./logo.jpg';}else{this.style.display='none';this.nextElementSibling.classList.remove('hidden');}" />
+          <div class="hidden w-full h-full rounded-full bg-mares-red text-white font-black text-xs flex items-center justify-center">
+            GM
+          </div>
+        </div>
+        <span class="text-lg font-black text-mares-red">GRUPO MARES</span>
+        <span class="text-xs text-zinc-500">| Catálogo Informativo · Marco Miranda</span>
+      </div>
+      <div class="flex items-center gap-4 text-xs">
+        <span>Envíos asegurados a toda la República Mexicana</span>
+        <span>•</span>
+        <button onclick="handleAdminNavClick()" class="text-zinc-500 hover:text-white underline transition-colors">
+          Administración
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- BOTÓN FLOTANTE DE WHATSAPP -->
+  <a href="https://wa.me/525523238123?text=Hola%20Marco%20Miranda%20(Grupo%20Mares),%20me%20interesa%20un%20equipo%20de%20su%20cat%C3%A1logo."
+     target="_blank" rel="noopener noreferrer" aria-label="Contactar a Marco Miranda por WhatsApp"
+     class="fixed bottom-5 right-5 z-40 flex items-center gap-2.5 bg-mares-wa hover:bg-mares-waDark text-white font-bold px-4 py-3.5 rounded-full shadow-2xl shadow-emerald-600/35 transition-transform hover:scale-105">
+    <i class="fa-brands fa-whatsapp text-2xl"></i>
+    <span class="hidden sm:inline text-sm pr-1">Chatear con Marco</span>
+  </a>
+
+  <!-- MODAL 1: FICHA TÉCNICA COMPLETA DEL SMARTPHONE -->
+  <div id="details-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
+    <div class="bg-white border border-zinc-200 rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-zinc-100 bg-zinc-50">
+        <div class="flex items-center gap-2">
+          <span id="modal-brand" class="text-xs font-extrabold uppercase tracking-wider text-mares-red">Marca</span>
+          <span class="text-zinc-300">•</span>
+          <span id="modal-condition" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-zinc-200 text-zinc-800">Estado</span>
+        </div>
+        <button onclick="closeDetailsModal()" class="w-9 h-9 rounded-xl bg-zinc-200 hover:bg-zinc-300 text-zinc-700 flex items-center justify-center transition-colors">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="p-6 max-h-[82vh] overflow-y-auto">
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-6 items-center mb-6">
+          <div class="sm:col-span-5 bg-zinc-100 rounded-2xl p-3 border border-zinc-200 flex items-center justify-center h-52">
+            <img id="modal-image" src="" alt="" class="w-full h-full object-cover rounded-xl" />
+          </div>
+          <div class="sm:col-span-7">
+            <h3 id="modal-title" class="text-2xl font-black text-mares-dark mb-1">Modelo</h3>
+            <p id="modal-subtitle" class="text-xs font-semibold text-zinc-500 mb-3">Capacidad · Color</p>
+            <p id="modal-price" class="text-2xl font-black text-mares-red mb-3">$0 MXN</p>
+            <p id="modal-description" class="text-sm text-zinc-600 leading-relaxed mb-4">Descripción del equipo.</p>
+            <div class="flex flex-wrap gap-2 text-[11px] font-bold">
+              <span class="px-2.5 py-1 rounded-lg bg-red-50 text-mares-red border border-red-200">
+                <i class="fa-solid fa-truck-fast mr-1"></i>Envío Asegurado Nacional
+              </span>
+              <span class="px-2.5 py-1 rounded-lg bg-zinc-100 text-zinc-700 border border-zinc-200">
+                <i class="fa-solid fa-user-check mr-1"></i>Asesor: Marco Miranda
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <h4 class="text-xs font-extrabold uppercase tracking-wider text-zinc-400 mb-3">Especificaciones Técnicas</h4>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm mb-6">
+          <div class="bg-zinc-50 border border-zinc-200 rounded-xl p-3">
+            <span class="text-xs text-zinc-400 block">Pantalla</span>
+            <span id="modal-screen" class="font-bold text-mares-dark">-</span>
+          </div>
+          <div class="bg-zinc-50 border border-zinc-200 rounded-xl p-3">
+            <span class="text-xs text-zinc-400 block">Procesador</span>
+            <span id="modal-cpu" class="font-bold text-mares-dark">-</span>
+          </div>
+          <div class="bg-zinc-50 border border-zinc-200 rounded-xl p-3">
+            <span class="text-xs text-zinc-400 block">Cámaras</span>
+            <span id="modal-camera" class="font-bold text-mares-dark">-</span>
+          </div>
+          <div class="bg-zinc-50 border border-zinc-200 rounded-xl p-3">
+            <span class="text-xs text-zinc-400 block">Batería</span>
+            <span id="modal-battery" class="font-bold text-mares-dark">-</span>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-3">
+          <a id="modal-wa-btn" href="#" target="_blank" rel="noopener noreferrer"
+             class="flex-1 py-3.5 px-5 rounded-xl bg-mares-wa hover:bg-mares-waDark text-white font-bold text-sm flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/20 transition-all">
+            <i class="fa-brands fa-whatsapp text-lg"></i>
+            <span>Consultar este equipo por WhatsApp</span>
+          </a>
+          <button onclick="closeDetailsModal()" class="py-3.5 px-5 rounded-xl bg-zinc-100 hover:bg-zinc-200 text-zinc-700 font-bold text-sm transition-colors">
+            Cerrar
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: INICIO DE SESIÓN DEL ADMINISTRADOR -->
+  <div id="login-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div class="bg-white border border-zinc-200 rounded-3xl max-w-md w-full overflow-hidden shadow-2xl">
+      <div class="bg-mares-dark text-white px-6 py-5 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-mares-red flex items-center justify-center">
+            <i class="fa-solid fa-lock"></i>
+          </div>
+          <div>
+            <h3 class="font-extrabold text-base">Acceso Administrador</h3>
+            <p class="text-[11px] text-zinc-400">Grupo Mares · Marco Miranda</p>
+          </div>
+        </div>
+        <button onclick="closeLoginModal()" class="w-8 h-8 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-300 flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <form id="admin-login-form" class="p-6 space-y-4">
+        <!-- Aviso con credenciales de prueba -->
+        <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3.5 text-xs text-amber-900">
+          <p class="font-bold flex items-center gap-1.5 mb-1">
+            <i class="fa-solid fa-key text-amber-600"></i>
+            Credenciales de prueba (Vista Previa):
+          </p>
+          <p>Correo: <code class="bg-white px-1.5 py-0.5 rounded border border-amber-200 font-bold">admin@maresmobiles.mx</code></p>
+          <p class="mt-1">Contraseña: <code class="bg-white px-1.5 py-0.5 rounded border border-amber-200 font-bold">Mares2026!</code></p>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-zinc-700 mb-1">Correo electrónico</label>
+          <input id="login-email" type="email" required value="admin@maresmobiles.mx"
+                 class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-50 border border-zinc-300 text-sm text-mares-dark focus:outline-none focus:border-mares-red" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-zinc-700 mb-1">Contraseña</label>
+          <input id="login-password" type="password" required value="Mares2026!"
+                 class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-50 border border-zinc-300 text-sm text-mares-dark focus:outline-none focus:border-mares-red" />
+        </div>
+
+        <p id="login-error" class="hidden text-xs font-bold text-mares-red bg-red-50 p-2.5 rounded-xl border border-red-200">
+          Credenciales incorrectas. Verifica tu correo y contraseña.
+        </p>
+
+        <button type="submit" class="w-full py-3 rounded-xl bg-mares-red hover:bg-mares-redDark text-white font-bold text-sm shadow-lg shadow-red-600/20 transition-all">
+          Iniciar Sesión
+        </button>
+
+        <div class="text-center pt-2">
+          <button type="button" onclick="closeLoginModal(); openSecurityGuideModal();" class="text-xs text-zinc-500 hover:text-mares-red underline font-medium">
+            Ver guía para conectar Firebase Auth y Reglas de Seguridad
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 3: GUÍA DE SEGURIDAD Y PRODUCCIÓN (FIREBASE) -->
+  <div id="security-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div class="bg-zinc-900 border border-zinc-700 text-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl">
+      <div class="px-6 py-4 border-b border-zinc-800 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <i class="fa-solid fa-shield-halved text-mares-red text-lg"></i>
+          <h3 class="font-extrabold text-base">Seguridad en Producción · Firebase & Reglas</h3>
+        </div>
+        <button onclick="closeSecurityGuideModal()" class="w-8 h-8 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-300 flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="p-6 max-h-[80vh] overflow-y-auto space-y-5 text-xs sm:text-sm text-zinc-300">
+        <p>
+          <strong>Grupo Mares</strong> está conectado en tiempo real a tu proyecto <code class="text-emerald-400">mares-mobiles</code> en Firebase (Authentication, Firestore y Storage). Mantén estas reglas activas para proteger tu inventario:
+        </p>
+
+        <div class="bg-zinc-950 border border-zinc-800 rounded-2xl p-4 space-y-2">
+          <h4 class="font-bold text-white flex items-center gap-2">
+            <span class="w-5 h-5 rounded-full bg-mares-red text-white text-xs flex items-center justify-center">1</span>
+            Firebase Authentication (Solo Marco Miranda)
+          </h4>
+          <p class="text-xs text-zinc-400">
+            Inicia sesión con el usuario creado en la consola de Firebase (<code class="text-zinc-200">admin12@gmail.com</code>). Solo usuarios autenticados pueden crear, editar, marcar como vendido o borrar equipos.
+          </p>
+        </div>
+
+        <div class="bg-zinc-950 border border-zinc-800 rounded-2xl p-4 space-y-2">
+          <div class="flex items-center justify-between">
+            <h4 class="font-bold text-white flex items-center gap-2">
+              <span class="w-5 h-5 rounded-full bg-mares-red text-white text-xs flex items-center justify-center">2</span>
+              Reglas de Seguridad de Firestore (<code class="text-emerald-300">telefonos</code>)
+            </h4>
+            <button onclick="copyFirestoreRules()" class="px-2.5 py-1 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-xs text-emerald-400 font-semibold">
+              <i class="fa-regular fa-copy mr-1"></i>Copiar Reglas
+            </button>
+          </div>
+          <pre id="firestore-rules-code" class="bg-black/80 text-emerald-300 p-3 rounded-xl text-[11px] overflow-x-auto border border-zinc-800 font-mono">rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /telefonos/{telefonoId} {
+      allow read: if true;
+      allow create, update, delete: if request.auth != null;
+    }
+  }
+}</pre>
+        </div>
+
+        <div class="bg-zinc-950 border border-zinc-800 rounded-2xl p-4 space-y-2">
+          <h4 class="font-bold text-white flex items-center gap-2">
+            <span class="w-5 h-5 rounded-full bg-mares-red text-white text-xs flex items-center justify-center">3</span>
+            Reglas de Seguridad de Firebase Storage (<code class="text-sky-300">equipos/...</code>)
+          </h4>
+          <pre class="bg-black/80 text-sky-300 p-3 rounded-xl text-[11px] overflow-x-auto border border-zinc-800 font-mono">rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /equipos/{allPaths=**} {
+      allow read: if true;
+      allow write: if request.auth != null
+                   && request.resource.size &lt; 5 * 1024 * 1024
+                   && request.resource.contentType.matches('image/.*');
+    }
+  }
+}</pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST DE NOTIFICACIÓN -->
+  <div id="toast" class="fixed bottom-20 right-5 z-50 hidden bg-mares-dark border border-zinc-700 text-white px-4 py-3 rounded-xl shadow-2xl text-xs font-bold flex items-center gap-2">
+    <i class="fa-solid fa-circle-check text-mares-wa text-base"></i>
+    <span id="toast-msg">Operación exitosa</span>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import {
+      getAuth,
+      signInWithEmailAndPassword,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getFirestore,
+      collection,
+      doc,
+      addDoc,
+      updateDoc,
+      deleteDoc,
+      onSnapshot,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+    import {
+      getStorage,
+      ref,
+      uploadBytes,
+      getDownloadURL
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-storage.js";
+
+    // =========================================================================
+    // DATOS FIJOS DEL VENDEDOR (GRUPO MARES)
+    // =========================================================================
+    const SELLER_INFO = {
+      businessName: "Grupo Mares",
+      sellerName: "Marco Miranda",
+      whatsapp: "525523238123",
+      coverage: "Envíos asegurados a toda la República Mexicana"
+    };
+
+    // =========================================================================
+    // EQUIPOS INICIALES DE MUESTRA (PARA POBLAR FIRESTORE SI ESTÁ VACÍO)
+    // =========================================================================
+    const INITIAL_PHONES = [
+      {
+        brand: "Apple",
+        model: "iPhone 15 Pro Max",
+        capacity: "256 GB",
+        color: "Titanio Natural",
+        condition: "Nuevo",
+        batteryHealth: 100,
+        price: 24499,
+        sold: false,
+        screen: '6.7" Super Retina XDR OLED 120Hz',
+        cpu: "Apple A17 Pro (3nm)",
+        camera: "48MP Pro + Teleobjetivo 5x",
+        batterySpec: "4,441 mAh · USB-C",
+        description: "Equipo nuevo sellado de fábrica, libre para cualquier compañía. Incluye caja, cable USB-C original y envíos asegurados a toda la República Mexicana.",
+        image: "https://images.unsplash.com/photo-1695048133142-1a20484d2569?auto=format&fit=crop&w=800&q=80",
+        createdAtOrder: 1
+      },
+      {
+        brand: "Samsung",
+        model: "Galaxy S24 Ultra",
+        capacity: "512 GB",
+        color: "Gris Titanio",
+        condition: "Nuevo",
+        batteryHealth: 100,
+        price: 22999,
+        sold: false,
+        screen: '6.8" Dynamic AMOLED 2X QHD+ 120Hz',
+        cpu: "Snapdragon 8 Gen 3 for Galaxy",
+        camera: "200MP Principal + Zoom Óptico 5x",
+        batterySpec: "5,000 mAh · Carga 45W",
+        description: "Con Galaxy AI, S-Pen integrado y marco de titanio. Libre de fábrica, envíos asegurados a toda la República Mexicana.",
+        image: "https://images.unsplash.com/photo-1707227156484-268b86173154?auto=format&fit=crop&w=800&q=80",
+        createdAtOrder: 2
+      },
+      {
+        brand: "Apple",
+        model: "iPhone 14 Pro",
+        capacity: "128 GB",
+        color: "Morado Oscuro",
+        condition: "Seminuevo",
+        batteryHealth: 93,
+        price: 14899,
+        sold: false,
+        screen: '6.1" Super Retina XDR ProMotion',
+        cpu: "Apple A16 Bionic",
+        camera: "48MP Triple Pro + LiDAR",
+        batterySpec: "Salud de batería 93% · Original",
+        description: "Estética impecable, revisado y verificado. Libre de fábrica con envío asegurado a todo México en Grupo Mares.",
+        image: "https://images.unsplash.com/photo-1663499482523-1c0c1bae4ce1?auto=format&fit=crop&w=800&q=80",
+        createdAtOrder: 3
+      },
+      {
+        brand: "Xiaomi",
+        model: "Xiaomi 14",
+        capacity: "512 GB",
+        color: "Negro Obsidiana",
+        condition: "Nuevo",
+        batteryHealth: 100,
+        price: 15499,
+        sold: false,
+        screen: '6.36" CrystalRes AMOLED 120Hz',
+        cpu: "Snapdragon 8 Gen 3",
+        camera: "Triple 50MP Lentes Leica",
+        batterySpec: "4,610 mAh · HyperCharge 90W",
+        description: "Incluye cargador original de 90W y funda en caja. Cámara profesional co-diseñada con Leica y envíos a toda la República Mexicana.",
+        image: "https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=800&q=80",
+        createdAtOrder: 4
+      },
+      {
+        brand: "Motorola",
+        model: "Motorola Edge 50 Pro",
+        capacity: "512 GB",
+        color: "Lila Luxe",
+        condition: "Nuevo",
+        batteryHealth: 100,
+        price: 10999,
+        sold: false,
+        screen: '6.7" pOLED Curva 144Hz',
+        cpu: "Snapdragon 7 Gen 3",
+        camera: "50MP OIS + Teleobjetivo 3x",
+        batterySpec: "4,500 mAh · TurboPower 125W",
+        description: "Certificación IP68 contra agua, cargador ultrarrápido de 125W incluido y envío asegurado a todo México.",
+        image: "https://images.unsplash.com/photo-1605236453806-6ff36851218e?auto=format&fit=crop&w=800&q=80",
+        createdAtOrder: 5
+      },
+      {
+        brand: "Samsung",
+        model: "Galaxy S23 Ultra",
+        capacity: "256 GB",
+        color: "Verde Botánico",
+        condition: "Seminuevo",
+        batteryHealth: 95,
+        price: 15299,
+        sold: true,
+        screen: '6.8" Dynamic AMOLED 2X 120Hz',
+        cpu: "Snapdragon 8 Gen 2 for Galaxy",
+        camera: "200MP + Zoom Espacial 100x",
+        batterySpec: "5,000 mAh · S-Pen incluido",
+        description: "Equipo seminuevo certificado, libre de fábrica y listo para envío asegurado a toda la República Mexicana.",
+        image: "https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?auto=format&fit=crop&w=800&q=80",
+        createdAtOrder: 6
+      }
+    ];
+
+    let phones = [];
+    let currentUser = null;
+    let selectedPhotoFile = null;
+
+    // =========================================================================
+    // UTILIDADES Y ENLACES DE WHATSAPP API
+    // =========================================================================
+    function formatMXN(amount) {
+      return new Intl.NumberFormat("es-MX", {
+        style: "currency",
+        currency: "MXN",
+        maximumFractionDigits: 0
+      }).format(Number(amount) || 0);
+    }
+
+    function buildWhatsAppLink(phone) {
+      const conditionText = phone.condition === "Seminuevo"
+        ? `Seminuevo (${phone.batteryHealth}% batería)`
+        : "Nuevo";
+      const message = `Hola Marco Miranda (Grupo Mares), me interesa el *${phone.model}* (${phone.capacity}, color ${phone.color}, estado: ${conditionText}) publicado en *${formatMXN(phone.price)} MXN*. ¿Sigue disponible para envío?`;
+      return `https://wa.me/${SELLER_INFO.whatsapp}?text=${encodeURIComponent(message)}`;
+    }
+
+    function showToast(msg, isError = false) {
+      const toast = document.getElementById("toast");
+      const icon = toast.querySelector("i");
+      document.getElementById("toast-msg").textContent = msg;
+      icon.className = isError
+        ? "fa-solid fa-circle-exclamation text-mares-red text-base"
+        : "fa-solid fa-circle-check text-mares-wa text-base";
+      toast.classList.remove("hidden");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => toast.classList.add("hidden"), 3400);
+    }
+
+    // =========================================================================
+    // SINCRONIZACIÓN EN TIEMPO REAL CON FIRESTORE (COLECCIÓN: telefonos)
+    // =========================================================================
+    onSnapshot(
+      phonesCollection,
+      (snapshot) => {
+        const docs = [];
+        snapshot.forEach((docSnap) => {
+          docs.push({ id: docSnap.id, ...docSnap.data() });
+        });
+        docs.sort((a, b) => {
+          const orderA = typeof a.createdAtOrder === "number" ? a.createdAtOrder : 0;
+          const orderB = typeof b.createdAtOrder === "number" ? b.createdAtOrder : 0;
+          if (orderA && orderB) return orderA - orderB;
+          const timeB = b.updatedAt?.seconds || b.createdAt?.seconds || 0;
+          const timeA = a.updatedAt?.seconds || a.createdAt?.seconds || 0;
+          return timeB - timeA;
+        });
+        phones = docs;
+        renderPublicCatalog();
+        if (currentUser) {
+          renderAdminInventoryList();
+        }
+      },
+      (error) => {
+        console.error("Error leyendo Firestore:", error);
+        showToast("Error al sincronizar con Firestore. Revisa las reglas de seguridad.", true);
+      }
+    );
+
+    // =========================================================================
+    // RENDERIZADO DEL CATÁLOGO PÚBLICO
+    // =========================================================================
+    function renderPublicCatalog() {
+      const grid = document.getElementById("phones-grid");
+      const emptyState = document.getElementById("empty-state");
+      const countLabel = document.getElementById("results-count");
+
+      const searchTerm = document.getElementById("search-input").value.toLowerCase().trim();
+      const brandVal = document.getElementById("brand-filter").value;
+      const conditionVal = document.getElementById("condition-filter").value;
+      const availabilityVal = document.getElementById("availability-filter").value;
+
+      const filtered = phones.filter((p) => {
+        const matchSearch =
+          (p.model || "").toLowerCase().includes(searchTerm) ||
+          (p.brand || "").toLowerCase().includes(searchTerm) ||
+          (p.capacity || "").toLowerCase().includes(searchTerm) ||
+          (p.color || "").toLowerCase().includes(searchTerm);
+        const matchBrand = brandVal === "all" || p.brand === brandVal;
+        const matchCondition = conditionVal === "all" || p.condition === conditionVal;
+        const matchAvail = availabilityVal === "all" || !p.sold;
+        return matchSearch && matchBrand && matchCondition && matchAvail;
+      });
+
+      countLabel.textContent = `Mostrando ${filtered.length} ${filtered.length === 1 ? "equipo" : "equipos"}`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = "";
+        emptyState.classList.remove("hidden");
+        return;
+      }
+
+      emptyState.classList.add("hidden");
+      grid.innerHTML = filtered
+        .map((phone) => {
+          const fallbackImg = `https://placehold.co/600x450/f4f4f5/E11D2E?text=${encodeURIComponent(phone.model || "Grupo Mares")}`;
+          const conditionBadge =
+            phone.condition === "Nuevo"
+              ? `<span class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-mares-red text-white shadow-sm">Nuevo</span>`
+              : `<span class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-mares-dark text-white shadow-sm">Seminuevo · ${phone.batteryHealth || 95}% Bat.</span>`;
+
+          const soldOverlay = phone.sold
+            ? `<div class="absolute inset-0 bg-zinc-950/65 backdrop-blur-[1px] flex items-center justify-center">
+                 <span class="px-4 py-1.5 rounded-xl bg-mares-red text-white font-black text-sm uppercase tracking-wider border-2 border-white shadow-lg -rotate-6">Vendido</span>
+               </div>`
+            : "";
+
+          const waButton = phone.sold
+            ? `<a href="https://wa.me/${SELLER_INFO.whatsapp}?text=${encodeURIComponent(`Hola Marco Miranda (Grupo Mares), vi que el ${phone.model} (${phone.capacity}) aparece como vendido. ¿Tendrás otro disponible pronto?`)}" target="_blank" rel="noopener noreferrer"
+                  class="w-full py-3 px-4 rounded-xl bg-zinc-200 hover:bg-zinc-300 text-zinc-700 font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-colors">
+                 <i class="fa-brands fa-whatsapp text-base"></i>
+                 <span>Preguntar por próximo stock</span>
+               </a>`
+            : `<a href="${buildWhatsAppLink(phone)}" target="_blank" rel="noopener noreferrer"
+                  class="w-full py-3 px-4 rounded-xl bg-mares-wa hover:bg-mares-waDark text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-md shadow-emerald-500/20 transition-all">
+                 <i class="fa-brands fa-whatsapp text-base"></i>
+                 <span>Consultar por WhatsApp</span>
+               </a>`;
+
+          return `
+            <article class="group bg-white border border-zinc-200 hover:border-mares-red/60 rounded-3xl overflow-hidden flex flex-col justify-between shadow-sm hover:shadow-xl transition-all duration-300">
+              <div>
+                <div class="relative h-56 bg-zinc-100 overflow-hidden border-b border-zinc-100">
+                  <img src="${phone.image || fallbackImg}"
+                       onerror="this.src='${fallbackImg}'"
+                       alt="${phone.model}"
+                       class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                  ${soldOverlay}
+                  <div class="absolute top-3 left-3 flex flex-wrap gap-1.5">
+                    ${conditionBadge}
+                  </div>
+                  <span class="absolute top-3 right-3 px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white/95 text-mares-dark shadow-sm border border-zinc-200">
+                    ${phone.brand}
+                  </span>
+                </div>
+
+                <div class="p-5">
+                  <div class="flex items-start justify-between gap-2">
+                    <div>
+                      <h3 class="text-lg font-black text-mares-dark group-hover:text-mares-red transition-colors">${phone.model}</h3>
+                      <p class="text-xs font-semibold text-zinc-500 mt-0.5">${phone.capacity} · ${phone.color}</p>
+                    </div>
+                  </div>
+
+                  <p class="text-2xl font-black text-mares-red mt-3 mb-4">
+                    ${formatMXN(phone.price)} <span class="text-xs font-semibold text-zinc-400">MXN</span>
+                  </p>
+
+                  <div class="flex flex-wrap gap-1.5 text-[11px] font-semibold text-zinc-600 border-t border-zinc-100 pt-3.5">
+                    <span class="px-2 py-1 rounded-md bg-zinc-100 flex items-center gap-1">
+                      <i class="fa-solid fa-truck-fast text-mares-red"></i> Envíos a todo México
+                    </span>
+                    <span class="px-2 py-1 rounded-md bg-zinc-100 flex items-center gap-1">
+                      <i class="fa-solid fa-sim-card text-mares-dark"></i> Libre de fábrica
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="p-5 pt-0 space-y-2">
+                ${waButton}
+                <button onclick="openDetailsModal('${phone.id}')"
+                        class="w-full py-2.5 px-4 rounded-xl bg-zinc-50 hover:bg-zinc-100 border border-zinc-200 text-mares-dark font-bold text-xs flex items-center justify-center gap-1.5 transition-colors">
+                  <i class="fa-solid fa-list-check text-mares-red"></i>
+                  <span>Ver ficha técnica</span>
+                </button>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+    }
+
+    function syncBrandPills(selected) {
+      document.querySelectorAll(".brand-pill").forEach((btn) => {
+        if (btn.dataset.brand === selected) {
+          btn.className = "brand-pill px-3.5 py-1.5 rounded-lg text-xs font-bold bg-mares-red text-white shadow-sm transition-all";
+        } else {
+          btn.className = "brand-pill px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-zinc-100 text-zinc-700 hover:bg-zinc-200 transition-all";
+        }
+      });
+    }
+
+    window.resetPublicFilters = function () {
+      document.getElementById("search-input").value = "";
+      document.getElementById("brand-filter").value = "all";
+      document.getElementById("condition-filter").value = "all";
+      document.getElementById("availability-filter").value = "all";
+      syncBrandPills("all");
+      renderPublicCatalog();
+    };
+
+    // =========================================================================
+    // MODAL FICHA TÉCNICA
+    // =========================================================================
+    window.openDetailsModal = function (id) {
+      const phone = phones.find((p) => String(p.id) === String(id));
+      if (!phone) return;
+
+      document.getElementById("modal-brand").textContent = phone.brand;
+      document.getElementById("modal-condition").textContent =
+        phone.condition === "Seminuevo"
+          ? `Seminuevo (${phone.batteryHealth || 95}% batería)`
+          : "Nuevo";
+      document.getElementById("modal-title").textContent = phone.model;
+      document.getElementById("modal-subtitle").textContent = `${phone.capacity} · Color ${phone.color}`;
+      document.getElementById("modal-price").textContent = `${formatMXN(phone.price)} MXN`;
+      document.getElementById("modal-description").textContent =
+        phone.description || "Libre de fábrica para cualquier compañía. Envíos asegurados a toda la República Mexicana con atención directa de Marco Miranda.";
+      document.getElementById("modal-screen").textContent = phone.screen || "Pantalla OLED / HD+";
+      document.getElementById("modal-cpu").textContent = phone.cpu || "Procesador Octa-Core";
+      document.getElementById("modal-camera").textContent = phone.camera || "Cámara de alta resolución";
+      document.getElementById("modal-battery").textContent = phone.batterySpec || "Batería de larga duración";
+
+      const imgEl = document.getElementById("modal-image");
+      imgEl.src = phone.image;
+      imgEl.onerror = () => {
+        imgEl.src = `https://placehold.co/600x450/f4f4f5/E11D2E?text=${encodeURIComponent(phone.model)}`;
+      };
+
+      document.getElementById("modal-wa-btn").href = buildWhatsAppLink(phone);
+
+      const modal = document.getElementById("details-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    };
+
+    window.closeDetailsModal = function () {
+      const modal = document.getElementById("details-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    };
+
+    // =========================================================================
+    // FIREBASE AUTHENTICATION (INICIO / CIERRE DE SESIÓN)
+    // =========================================================================
+    onAuthStateChanged(auth, (user) => {
+      currentUser = user;
+      updateAdminUIState();
+    });
+
+    function updateAdminUIState() {
+      const dashboard = document.getElementById("admin-dashboard");
+      const navLabel = document.getElementById("admin-nav-label");
+      const navIcon = document.getElementById("admin-nav-icon");
+
+      if (currentUser) {
+        dashboard.classList.remove("hidden");
+        navLabel.textContent = "Panel Admin";
+        navIcon.className = "fa-solid fa-unlock text-emerald-600";
+        renderAdminInventoryList();
+      } else {
+        dashboard.classList.add("hidden");
+        navLabel.textContent = "Acceso Admin";
+        navIcon.className = "fa-solid fa-lock text-mares-red";
+      }
+    }
+
+    window.handleAdminNavClick = function () {
+      if (currentUser) {
+        document.getElementById("admin-dashboard").scrollIntoView({ behavior: "smooth" });
+      } else {
+        openLoginModal();
+      }
+    };
+
+    window.openLoginModal = function () {
+      document.getElementById("login-error").classList.add("hidden");
+      const modal = document.getElementById("login-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    };
+
+    window.closeLoginModal = function () {
+      const modal = document.getElementById("login-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    };
+
+    window.logoutAdmin = async function () {
+      try {
+        await signOut(auth);
+        resetAdminForm();
+        showToast("Sesión cerrada correctamente");
+      } catch (err) {
+        console.error(err);
+        showToast("No se pudo cerrar sesión", true);
+      }
+    };
+
+    // =========================================================================
+    // CRUD EN FIRESTORE + SUBIDA A FIREBASE STORAGE
+    // =========================================================================
+    window.toggleBatteryField = function () {
+      const condition = document.getElementById("admin-condition").value;
+      const wrapper = document.getElementById("battery-field-wrapper");
+      const input = document.getElementById("admin-battery-health");
+      if (condition === "Seminuevo") {
+        wrapper.classList.remove("opacity-50");
+        input.disabled = false;
+        if (Number(input.value) === 100) input.value = 92;
+      } else {
+        wrapper.classList.add("opacity-50");
+        input.disabled = true;
+        input.value = 100;
+      }
+    };
+
+    window.handleImageUpload = function (event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      if (file.size > 5 * 1024 * 1024) {
+        showToast("La imagen debe pesar menos de 5 MB", true);
+        return;
+      }
+      selectedPhotoFile = file;
+      const previewUrl = URL.createObjectURL(file);
+      document.getElementById("admin-image-preview").src = previewUrl;
+      document.getElementById("admin-image-preview-box").classList.remove("hidden");
+    };
+
+    async function uploadImageToStorage(file, modelName) {
+      const safeName = `${Date.now()}-${modelName.toLowerCase().replace(/[^a-z0-9]/g, "-")}-${file.name}`;
+      const storageRef = ref(storage, `equipos/${safeName}`);
+      await uploadBytes(storageRef, file);
+      return await getDownloadURL(storageRef);
+    }
+
+    function renderAdminInventoryList() {
+      const list = document.getElementById("admin-inventory-list");
+      document.getElementById("admin-total-count").textContent = phones.length;
+
+      if (phones.length === 0) {
+        list.innerHTML = `
+          <div class="bg-zinc-900 border border-dashed border-zinc-700 rounded-2xl p-8 text-center">
+            <i class="fa-solid fa-database text-3xl text-zinc-600 mb-3"></i>
+            <h4 class="text-sm font-bold text-white mb-1">Tu base de datos Firestore está vacía</h4>
+            <p class="text-xs text-zinc-400 mb-4">Puedes cargar 6 equipos de muestra en un clic o agregar tus teléfonos desde el formulario.</p>
+            <button onclick="seedInitialPhones()" class="px-4 py-2.5 rounded-xl bg-mares-red hover:bg-mares-redDark text-white text-xs font-bold transition-colors">
+              <i class="fa-solid fa-wand-magic-sparkles mr-1.5"></i>Cargar Equipos Iniciales
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      list.innerHTML = phones
+        .map((phone) => {
+          const statusBadge = phone.sold
+            ? `<span class="px-2 py-0.5 rounded bg-red-500/20 text-red-400 text-[10px] font-bold">VENDIDO</span>`
+            : `<span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 text-[10px] font-bold">DISPONIBLE</span>`;
+
+          return `
+            <div class="bg-zinc-900 border border-zinc-800 rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <img src="${phone.image}" onerror="this.src='https://placehold.co/100x100/18181b/E11D2E?text=Phone'"
+                     alt="${phone.model}" class="w-14 h-14 rounded-lg object-cover bg-zinc-800 shrink-0" />
+                <div>
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <h4 class="font-bold text-sm text-white">${phone.model}</h4>
+                    ${statusBadge}
+                  </div>
+                  <p class="text-xs text-zinc-400">${phone.brand} · ${phone.capacity} · ${phone.color} · ${phone.condition}${phone.condition === "Seminuevo" ? ` (${phone.batteryHealth || 95}%)` : ""}</p>
+                  <p class="text-sm font-extrabold text-mares-red mt-0.5">${formatMXN(phone.price)} MXN</p>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-1.5 self-end sm:self-center">
+                <button onclick="toggleSoldStatus('${phone.id}')" title="${phone.sold ? "Marcar como Disponible" : "Marcar como Vendido"}"
+                        class="px-2.5 py-1.5 rounded-lg text-xs font-semibold border transition-colors ${phone.sold ? "bg-emerald-500/10 border-emerald-500/30 text-emerald-400 hover:bg-emerald-500/20" : "bg-amber-500/10 border-amber-500/30 text-amber-300 hover:bg-amber-500/20"}">
+                  ${phone.sold ? "Reactivar" : "Vendido"}
+                </button>
+                <button onclick="editPhone('${phone.id}')" title="Editar equipo"
+                        class="p-2 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-200 transition-colors">
+                  <i class="fa-solid fa-pen text-xs"></i>
+                </button>
+                <button onclick="deletePhone('${phone.id}')" title="Eliminar equipo"
+                        class="p-2 rounded-lg bg-red-950/60 hover:bg-mares-red text-red-400 hover:text-white transition-colors">
+                  <i class="fa-solid fa-trash text-xs"></i>
+                </button>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    window.seedInitialPhones = async function () {
+      if (!currentUser) return;
+      try {
+        for (const item of INITIAL_PHONES) {
+          await addDoc(phonesCollection, {
+            ...item,
+            createdAt: serverTimestamp(),
+            updatedAt: serverTimestamp()
+          });
+        }
+        showToast("Equipos iniciales publicados en Firestore");
+      } catch (err) {
+        console.error(err);
+        showToast("Error al cargar equipos iniciales", true);
+      }
+    };
+
+    window.editPhone = function (id) {
+      const phone = phones.find((p) => String(p.id) === String(id));
+      if (!phone) return;
+
+      selectedPhotoFile = null;
+      document.getElementById("admin-image-file").value = "";
+      document.getElementById("edit-phone-id").value = phone.id;
+      document.getElementById("admin-brand").value = phone.brand;
+      document.getElementById("admin-model").value = phone.model;
+      document.getElementById("admin-capacity").value = phone.capacity;
+      document.getElementById("admin-color").value = phone.color;
+      document.getElementById("admin-condition").value = phone.condition;
+      toggleBatteryField();
+      document.getElementById("admin-battery-health").value = phone.batteryHealth || 100;
+      document.getElementById("admin-price").value = phone.price;
+      document.getElementById("admin-image-url").value = phone.image || "";
+      if (phone.image) {
+        document.getElementById("admin-image-preview").src = phone.image;
+        document.getElementById("admin-image-preview-box").classList.remove("hidden");
+      }
+      document.getElementById("admin-screen").value = phone.screen || "";
+      document.getElementById("admin-cpu").value = phone.cpu || "";
+      document.getElementById("admin-camera").value = phone.camera || "";
+      document.getElementById("admin-battery-spec").value = phone.batterySpec || "";
+      document.getElementById("admin-description").value = phone.description || "";
+
+      document.getElementById("form-admin-title").innerHTML = `<i class="fa-solid fa-pen-to-square text-amber-400"></i><span>Editando: ${phone.model}</span>`;
+      document.getElementById("admin-submit-btn").innerHTML = `<i class="fa-solid fa-check"></i><span>Guardar Cambios</span>`;
+      document.getElementById("cancel-edit-btn").classList.remove("hidden");
+
+      document.getElementById("phone-admin-form").scrollIntoView({ behavior: "smooth", block: "center" });
+    };
+
+    window.resetAdminForm = function () {
+      document.getElementById("phone-admin-form").reset();
+      document.getElementById("edit-phone-id").value = "";
+      selectedPhotoFile = null;
+      document.getElementById("admin-image-preview-box").classList.add("hidden");
+      toggleBatteryField();
+      document.getElementById("form-admin-title").innerHTML = `<i class="fa-solid fa-plus-circle text-mares-red"></i><span>Agregar Nuevo Equipo</span>`;
+      document.getElementById("admin-submit-btn").innerHTML = `<i class="fa-solid fa-floppy-disk"></i><span>Publicar en Catálogo</span>`;
+      document.getElementById("cancel-edit-btn").classList.add("hidden");
+    };
+
+    window.toggleSoldStatus = async function (id) {
+      if (!currentUser) return;
+      const phone = phones.find((p) => String(p.id) === String(id));
+      if (!phone) return;
+      try {
+        const docRef = doc(db, "telefonos", String(id));
+        await updateDoc(docRef, {
+          sold: !phone.sold,
+          updatedAt: serverTimestamp()
+        });
+        showToast(!phone.sold ? "Equipo marcado como VENDIDO" : "Equipo marcado como DISPONIBLE");
+      } catch (err) {
+        console.error(err);
+        showToast("No se pudo actualizar el estado", true);
+      }
+    };
+
+    window.deletePhone = async function (id) {
+      if (!currentUser) return;
+      try {
+        await deleteDoc(doc(db, "telefonos", String(id)));
+        showToast("Equipo eliminado de Firestore");
+      } catch (err) {
+        console.error(err);
+        showToast("No se pudo eliminar el equipo", true);
+      }
+    };
+
+    window.exportCatalogJSON = function () {
+      const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(phones, null, 2));
+      const dlAnchor = document.createElement("a");
+      dlAnchor.setAttribute("href", dataStr);
+      dlAnchor.setAttribute("download", "catalogo-grupo-mares.json");
+      document.body.appendChild(dlAnchor);
+      dlAnchor.click();
+      dlAnchor.remove();
+      showToast("Respaldo JSON descargado");
+    };
+
+    window.importCatalogJSON = async function (event) {
+      if (!currentUser) {
+        showToast("Inicia sesión para importar equipos", true);
+        return;
+      }
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = async function (e) {
+        try {
+          const imported = JSON.parse(e.target.result);
+          if (!Array.isArray(imported)) throw new Error("Formato inválido");
+          for (const item of imported) {
+            const { id, ...cleanItem } = item;
+            await addDoc(phonesCollection, {
+              ...cleanItem,
+              createdAt: serverTimestamp(),
+              updatedAt: serverTimestamp()
+            });
+          }
+          showToast("Equipos importados a Firestore");
+        } catch (err) {
+          console.error(err);
+          showToast("Error al importar archivo JSON", true);
+        }
+      };
+      reader.readAsText(file);
+    };
+
+    // =========================================================================
+    // MODAL DE SEGURIDAD Y FIREBASE
+    // =========================================================================
+    window.openSecurityGuideModal = function () {
+      const modal = document.getElementById("security-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    };
+
+    window.closeSecurityGuideModal = function () {
+      const modal = document.getElementById("security-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    };
+
+    window.copyFirestoreRules = function () {
+      const text = document.getElementById("firestore-rules-code").innerText;
+      const tempArea = document.createElement("textarea");
+      tempArea.value = text;
+      document.body.appendChild(tempArea);
+      tempArea.select();
+      document.execCommand("copy");
+      document.body.removeChild(tempArea);
+      showToast("Reglas de Firestore copiadas");
+    };
+
+    // =========================================================================
+    // INICIALIZACIÓN DE EVENTOS
+    // =========================================================================
+    document.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("login-email").placeholder = "admin12@gmail.com";
+
+      document.getElementById("search-input").addEventListener("input", renderPublicCatalog);
+      document.getElementById("brand-filter").addEventListener("change", (e) => {
+        syncBrandPills(e.target.value);
+        renderPublicCatalog();
+      });
+      document.getElementById("condition-filter").addEventListener("change", renderPublicCatalog);
+      document.getElementById("availability-filter").addEventListener("change", renderPublicCatalog);
+
+      document.querySelectorAll(".brand-pill").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const brand = btn.dataset.brand;
+          document.getElementById("brand-filter").value = brand;
+          syncBrandPills(brand);
+          renderPublicCatalog();
+        });
+      });
+
+      // Login con Firebase Authentication
+      document.getElementById("admin-login-form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const email = document.getElementById("login-email").value.trim();
+        const password = document.getElementById("login-password").value;
+        const errEl = document.getElementById("login-error");
+        errEl.classList.add("hidden");
+
+        try {
+          await signInWithEmailAndPassword(auth, email, password);
+          closeLoginModal();
+          showToast("Bienvenido al Panel de Grupo Mares, Marco");
+          document.getElementById("admin-dashboard").scrollIntoView({ behavior: "smooth" });
+        } catch (error) {
+          console.error("Error de autenticación:", error);
+          errEl.textContent = "Correo o contraseña incorrectos. Verifica tu cuenta en Firebase Auth.";
+          errEl.classList.remove("hidden");
+        }
+      });
+
+      // Crear o actualizar smartphone en Firestore + Storage
+      document.getElementById("phone-admin-form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        if (!currentUser) {
+          showToast("Debes iniciar sesión como administrador", true);
+          return;
+        }
+
+        const submitBtn = document.getElementById("admin-submit-btn");
+        const originalBtnHtml = submitBtn.innerHTML;
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i><span>Guardando en la nube...</span>`;
+
+        try {
+          const editId = document.getElementById("edit-phone-id").value;
+          const brand = document.getElementById("admin-brand").value;
+          const model = document.getElementById("admin-model").value.trim();
+          const capacity = document.getElementById("admin-capacity").value.trim();
+          const color = document.getElementById("admin-color").value.trim();
+          const condition = document.getElementById("admin-condition").value;
+          const batteryHealth = condition === "Seminuevo" ? Number(document.getElementById("admin-battery-health").value) : 100;
+          const price = Number(document.getElementById("admin-price").value);
+
+          let imageUrl = document.getElementById("admin-image-url").value.trim();
+          if (selectedPhotoFile) {
+            imageUrl = await uploadImageToStorage(selectedPhotoFile, model);
+          }
+          if (!imageUrl) {
+            imageUrl = `https://placehold.co/600x450/f4f4f5/E11D2E?text=${encodeURIComponent(model)}`;
+          }
+
+          const existingPhone = editId ? phones.find((p) => String(p.id) === String(editId)) : null;
+
+          const phonePayload = {
+            brand,
+            model,
+            capacity,
+            color,
+            condition,
+            batteryHealth,
+            price,
+            sold: existingPhone ? Boolean(existingPhone.sold) : false,
+            image: imageUrl,
+            screen: document.getElementById("admin-screen").value.trim() || "Pantalla OLED / HD+",
+            cpu: document.getElementById("admin-cpu").value.trim() || "Procesador Octa-Core",
+            camera: document.getElementById("admin-camera").value.trim() || "Cámara de alta resolución",
+            batterySpec: document.getElementById("admin-battery-spec").value.trim() || "Batería de larga duración",
+            description:
+              document.getElementById("admin-description").value.trim() ||
+              "Libre de fábrica para cualquier compañía. Envíos asegurados a toda la República Mexicana.",
+            updatedAt: serverTimestamp()
+          };
+
+          if (editId) {
+            await updateDoc(doc(db, "telefonos", String(editId)), phonePayload);
+            showToast("Equipo actualizado en Firestore");
+          } else {
+            await addDoc(phonesCollection, {
+              ...phonePayload,
+              createdAt: serverTimestamp()
+            });
+            showToast("Nuevo smartphone publicado en Firestore");
+          }
+
+          resetAdminForm();
+        } catch (error) {
+          console.error("Error guardando teléfono:", error);
+          showToast("Error al guardar. Verifica las reglas de Firestore/Storage.", true);
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = originalBtnHtml;
+        }
+      });
+
+      ["details-modal", "login-modal", "security-modal"].forEach((id) => {
+        document.getElementById(id).addEventListener("click", (e) => {
+          if (e.target.id === id) {
+            e.target.classList.add("hidden");
+            e.target.classList.remove("flex");
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
